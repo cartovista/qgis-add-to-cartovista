@@ -30,6 +30,7 @@ class ApiCreateUpdateReport(object):
     swagger_types = {
         'create_count': 'int',
         'inserted_identifiers': 'list[str]',
+        'affected_tiles': 'list[MVTCoordinate]',
         'error_count': 'int',
         'error_details': 'list[ErrorDetail]',
         'update_count': 'int',
@@ -40,6 +41,7 @@ class ApiCreateUpdateReport(object):
     attribute_map = {
         'create_count': 'createCount',
         'inserted_identifiers': 'insertedIdentifiers',
+        'affected_tiles': 'affectedTiles',
         'error_count': 'errorCount',
         'error_details': 'errorDetails',
         'update_count': 'updateCount',
@@ -47,10 +49,11 @@ class ApiCreateUpdateReport(object):
         'updated_ids': 'updatedIds'
     }
 
-    def __init__(self, create_count=None, inserted_identifiers=None, error_count=None, error_details=None, update_count=None, updated_identifiers=None, updated_ids=None):  # noqa: E501
+    def __init__(self, create_count=None, inserted_identifiers=None, affected_tiles=None, error_count=None, error_details=None, update_count=None, updated_identifiers=None, updated_ids=None):  # noqa: E501
         """ApiCreateUpdateReport - a model defined in Swagger"""  # noqa: E501
         self._create_count = None
         self._inserted_identifiers = None
+        self._affected_tiles = None
         self._error_count = None
         self._error_details = None
         self._update_count = None
@@ -61,6 +64,8 @@ class ApiCreateUpdateReport(object):
             self.create_count = create_count
         if inserted_identifiers is not None:
             self.inserted_identifiers = inserted_identifiers
+        if affected_tiles is not None:
+            self.affected_tiles = affected_tiles
         if error_count is not None:
             self.error_count = error_count
         if error_details is not None:
@@ -113,6 +118,27 @@ class ApiCreateUpdateReport(object):
         """
 
         self._inserted_identifiers = inserted_identifiers
+
+    @property
+    def affected_tiles(self):
+        """Gets the affected_tiles of this ApiCreateUpdateReport.  # noqa: E501
+
+
+        :return: The affected_tiles of this ApiCreateUpdateReport.  # noqa: E501
+        :rtype: list[MVTCoordinate]
+        """
+        return self._affected_tiles
+
+    @affected_tiles.setter
+    def affected_tiles(self, affected_tiles):
+        """Sets the affected_tiles of this ApiCreateUpdateReport.
+
+
+        :param affected_tiles: The affected_tiles of this ApiCreateUpdateReport.  # noqa: E501
+        :type: list[MVTCoordinate]
+        """
+
+        self._affected_tiles = affected_tiles
 
     @property
     def error_count(self):

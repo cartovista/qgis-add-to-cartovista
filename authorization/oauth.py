@@ -24,6 +24,7 @@ from add_to_cartovista.swagger_client.api.o_auth_api import OAuthApi
 # === CONFIGURATION ===
 AUTH_URL = f"{DEPLOYMENT_URL}/authorize"
 TOKEN_URL = f"{DEPLOYMENT_URL}/api/v2/oauth2/token"
+TOKEN_REQUEST_TIMEOUT = (5, 30)  # (connect, read) seconds
 SCOPE = "FULL_ACCESS"
 
 def get_free_port():
@@ -180,8 +181,13 @@ class OAuthCallbackHandler(BaseHTTPRequestHandler):
             "code_verifier": self.server.code_verifier
         }
 
-        response = requests.post(TOKEN_URL, data=data)
-        token_response = response.json()
+        try:
+            response = requests.post(TOKEN_URL, data=data, timeout=TOKEN_REQUEST_TIMEOUT)
+            response.raise_for_status()
+            token_response = response.json()
+        except requests.RequestException as e:
+            self.server.error = f"Token request failed: {e}"
+            return
 
         refresh_token = token_response.get("refresh_token")
         access_token = token_response.get("access_token")

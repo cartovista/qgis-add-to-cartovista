@@ -36,11 +36,15 @@ class Organization(object):
         'logo_icon_url': 'str',
         'is_enterprise': 'bool',
         'url_code': 'str',
+        'users_folder_id': 'str',
+        'data_folder_id': 'str',
+        'maps_folder_id': 'str',
         'open_id_providers': 'list[OpenIdProviderInformation]',
         'froala_key': 'str',
         'disclaimers': 'list[TenantDisclaimer]',
         'invalidate_disclaimer_time': 'datetime',
-        'default_permissions': 'DefaultOrganizationPermissions'
+        'default_permissions': 'DefaultOrganizationPermissions',
+        'allowed_domains': 'list[str]'
     }
 
     attribute_map = {
@@ -52,14 +56,18 @@ class Organization(object):
         'logo_icon_url': 'logoIconUrl',
         'is_enterprise': 'isEnterprise',
         'url_code': 'urlCode',
+        'users_folder_id': 'usersFolderId',
+        'data_folder_id': 'dataFolderId',
+        'maps_folder_id': 'mapsFolderId',
         'open_id_providers': 'openIdProviders',
         'froala_key': 'froalaKey',
         'disclaimers': 'disclaimers',
         'invalidate_disclaimer_time': 'invalidateDisclaimerTime',
-        'default_permissions': 'defaultPermissions'
+        'default_permissions': 'defaultPermissions',
+        'allowed_domains': 'allowedDomains'
     }
 
-    def __init__(self, name=None, default_language=None, primary_color=None, default_theme=None, logo_url=None, logo_icon_url=None, is_enterprise=None, url_code=None, open_id_providers=None, froala_key=None, disclaimers=None, invalidate_disclaimer_time=None, default_permissions=None):  # noqa: E501
+    def __init__(self, name=None, default_language=None, primary_color=None, default_theme=None, logo_url=None, logo_icon_url=None, is_enterprise=None, url_code=None, users_folder_id=None, data_folder_id=None, maps_folder_id=None, open_id_providers=None, froala_key=None, disclaimers=None, invalidate_disclaimer_time=None, default_permissions=None, allowed_domains=None):  # noqa: E501
         """Organization - a model defined in Swagger"""  # noqa: E501
         self._name = None
         self._default_language = None
@@ -69,11 +77,15 @@ class Organization(object):
         self._logo_icon_url = None
         self._is_enterprise = None
         self._url_code = None
+        self._users_folder_id = None
+        self._data_folder_id = None
+        self._maps_folder_id = None
         self._open_id_providers = None
         self._froala_key = None
         self._disclaimers = None
         self._invalidate_disclaimer_time = None
         self._default_permissions = None
+        self._allowed_domains = None
         self.discriminator = None
         if name is not None:
             self.name = name
@@ -91,6 +103,12 @@ class Organization(object):
             self.is_enterprise = is_enterprise
         if url_code is not None:
             self.url_code = url_code
+        if users_folder_id is not None:
+            self.users_folder_id = users_folder_id
+        if data_folder_id is not None:
+            self.data_folder_id = data_folder_id
+        if maps_folder_id is not None:
+            self.maps_folder_id = maps_folder_id
         if open_id_providers is not None:
             self.open_id_providers = open_id_providers
         if froala_key is not None:
@@ -101,6 +119,8 @@ class Organization(object):
             self.invalidate_disclaimer_time = invalidate_disclaimer_time
         if default_permissions is not None:
             self.default_permissions = default_permissions
+        if allowed_domains is not None:
+            self.allowed_domains = allowed_domains
 
     @property
     def name(self):
@@ -271,6 +291,69 @@ class Organization(object):
         self._url_code = url_code
 
     @property
+    def users_folder_id(self):
+        """Gets the users_folder_id of this Organization.  # noqa: E501
+
+
+        :return: The users_folder_id of this Organization.  # noqa: E501
+        :rtype: str
+        """
+        return self._users_folder_id
+
+    @users_folder_id.setter
+    def users_folder_id(self, users_folder_id):
+        """Sets the users_folder_id of this Organization.
+
+
+        :param users_folder_id: The users_folder_id of this Organization.  # noqa: E501
+        :type: str
+        """
+
+        self._users_folder_id = users_folder_id
+
+    @property
+    def data_folder_id(self):
+        """Gets the data_folder_id of this Organization.  # noqa: E501
+
+
+        :return: The data_folder_id of this Organization.  # noqa: E501
+        :rtype: str
+        """
+        return self._data_folder_id
+
+    @data_folder_id.setter
+    def data_folder_id(self, data_folder_id):
+        """Sets the data_folder_id of this Organization.
+
+
+        :param data_folder_id: The data_folder_id of this Organization.  # noqa: E501
+        :type: str
+        """
+
+        self._data_folder_id = data_folder_id
+
+    @property
+    def maps_folder_id(self):
+        """Gets the maps_folder_id of this Organization.  # noqa: E501
+
+
+        :return: The maps_folder_id of this Organization.  # noqa: E501
+        :rtype: str
+        """
+        return self._maps_folder_id
+
+    @maps_folder_id.setter
+    def maps_folder_id(self, maps_folder_id):
+        """Sets the maps_folder_id of this Organization.
+
+
+        :param maps_folder_id: The maps_folder_id of this Organization.  # noqa: E501
+        :type: str
+        """
+
+        self._maps_folder_id = maps_folder_id
+
+    @property
     def open_id_providers(self):
         """Gets the open_id_providers of this Organization.  # noqa: E501
 
@@ -374,6 +457,27 @@ class Organization(object):
         """
 
         self._default_permissions = default_permissions
+
+    @property
+    def allowed_domains(self):
+        """Gets the allowed_domains of this Organization.  # noqa: E501
+
+
+        :return: The allowed_domains of this Organization.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._allowed_domains
+
+    @allowed_domains.setter
+    def allowed_domains(self, allowed_domains):
+        """Sets the allowed_domains of this Organization.
+
+
+        :param allowed_domains: The allowed_domains of this Organization.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._allowed_domains = allowed_domains
 
     def to_dict(self):
         """Returns the model properties as a dict"""

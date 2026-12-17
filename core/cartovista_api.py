@@ -17,11 +17,6 @@ class ApiClient():
         configuration.api_key_prefix['Authorization'] = 'Bearer '
         configuration.api_key['Authorization'] = AUTHORIZATION_MANAGER.access_token
 
-    
-        #configuration.api_key['apiKey'] = API_KEY
-        # Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-        # configuration.api_key_prefix['apiKey'] = 'Bearer'
-
         # Create an instance of the API class
         self.api_client = swagger_client.ApiClient(configuration)
         self.map_api = swagger_client.MapApi(self.api_client)

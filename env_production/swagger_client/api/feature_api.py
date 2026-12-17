@@ -1053,6 +1053,115 @@ class FeatureApi(object):
             _request_timeout=params.get('_request_timeout'),
             collection_formats=collection_formats)
 
+    def feature_duplicate_feature(self, layer_identifier, source_feature_identifier, tenant_url_code, **kwargs):  # noqa: E501
+        """Duplicates a feature by copying its base-table attributes and stored geometry (point, polyline, or polygon). Joined-table rows are not copied; the new feature gets a regenerated Unique ID.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.feature_duplicate_feature(layer_identifier, source_feature_identifier, tenant_url_code, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool
+        :param str layer_identifier: The identifier of the layer containing the feature to duplicate. (required)
+        :param str source_feature_identifier: The identifier of the source feature to duplicate. (required)
+        :param str tenant_url_code: (required)
+        :return: ApiInsertReport
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+        kwargs['_return_http_data_only'] = True
+        if kwargs.get('async_req'):
+            return self.feature_duplicate_feature_with_http_info(layer_identifier, source_feature_identifier, tenant_url_code, **kwargs)  # noqa: E501
+        else:
+            (data) = self.feature_duplicate_feature_with_http_info(layer_identifier, source_feature_identifier, tenant_url_code, **kwargs)  # noqa: E501
+            return data
+
+    def feature_duplicate_feature_with_http_info(self, layer_identifier, source_feature_identifier, tenant_url_code, **kwargs):  # noqa: E501
+        """Duplicates a feature by copying its base-table attributes and stored geometry (point, polyline, or polygon). Joined-table rows are not copied; the new feature gets a regenerated Unique ID.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.feature_duplicate_feature_with_http_info(layer_identifier, source_feature_identifier, tenant_url_code, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool
+        :param str layer_identifier: The identifier of the layer containing the feature to duplicate. (required)
+        :param str source_feature_identifier: The identifier of the source feature to duplicate. (required)
+        :param str tenant_url_code: (required)
+        :return: ApiInsertReport
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+
+        all_params = ['layer_identifier', 'source_feature_identifier', 'tenant_url_code']  # noqa: E501
+        all_params.append('async_req')
+        all_params.append('_return_http_data_only')
+        all_params.append('_preload_content')
+        all_params.append('_request_timeout')
+
+        params = locals()
+        for key, val in six.iteritems(params['kwargs']):
+            if key not in all_params:
+                raise TypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method feature_duplicate_feature" % key
+                )
+            params[key] = val
+        del params['kwargs']
+        # verify the required parameter 'layer_identifier' is set
+        if ('layer_identifier' not in params or
+                params['layer_identifier'] is None):
+            raise ValueError("Missing the required parameter `layer_identifier` when calling `feature_duplicate_feature`")  # noqa: E501
+        # verify the required parameter 'source_feature_identifier' is set
+        if ('source_feature_identifier' not in params or
+                params['source_feature_identifier'] is None):
+            raise ValueError("Missing the required parameter `source_feature_identifier` when calling `feature_duplicate_feature`")  # noqa: E501
+        # verify the required parameter 'tenant_url_code' is set
+        if ('tenant_url_code' not in params or
+                params['tenant_url_code'] is None):
+            raise ValueError("Missing the required parameter `tenant_url_code` when calling `feature_duplicate_feature`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if 'layer_identifier' in params:
+            path_params['layerIdentifier'] = params['layer_identifier']  # noqa: E501
+        if 'source_feature_identifier' in params:
+            path_params['sourceFeatureIdentifier'] = params['source_feature_identifier']  # noqa: E501
+        if 'tenant_url_code' in params:
+            path_params['tenantUrlCode'] = params['tenant_url_code']  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['apiKey', 'bearer', 'secretKey']  # noqa: E501
+
+        return self.api_client.call_api(
+            '/{tenantUrlCode}/api/v2/Layer/{layerIdentifier}/Feature/{sourceFeatureIdentifier}/duplicate', 'POST',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='ApiInsertReport',  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=params.get('async_req'),
+            _return_http_data_only=params.get('_return_http_data_only'),
+            _preload_content=params.get('_preload_content', True),
+            _request_timeout=params.get('_request_timeout'),
+            collection_formats=collection_formats)
+
     def feature_get_editable_feature_data(self, layer_identifier, feature_identifier, tenant_url_code, **kwargs):  # noqa: E501
         """Gets a feature's data including the editable joined tables.  # noqa: E501
 
@@ -2765,8 +2874,9 @@ class FeatureApi(object):
             collection_formats=collection_formats)
 
     def feature_update_many_values(self, body, layer_identifier, tenant_url_code, **kwargs):  # noqa: E501
-        """Updates a feature's data. A subset of the columns can be used.  # noqa: E501
+        """Updates the data of many features with the same values. A subset of the columns can be used.  # noqa: E501
 
+        The columns can also belong to a one-to-one table joined to the layer, whose rows are updated, or created when missing, through the join value of each feature.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.feature_update_many_values(body, layer_identifier, tenant_url_code, async_req=True)
@@ -2788,8 +2898,9 @@ class FeatureApi(object):
             return data
 
     def feature_update_many_values_with_http_info(self, body, layer_identifier, tenant_url_code, **kwargs):  # noqa: E501
-        """Updates a feature's data. A subset of the columns can be used.  # noqa: E501
+        """Updates the data of many features with the same values. A subset of the columns can be used.  # noqa: E501
 
+        The columns can also belong to a one-to-one table joined to the layer, whose rows are updated, or created when missing, through the join value of each feature.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.feature_update_many_values_with_http_info(body, layer_identifier, tenant_url_code, async_req=True)

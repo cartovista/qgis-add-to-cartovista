@@ -379,47 +379,49 @@ class DataColumnApi(object):
             _request_timeout=params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def data_column_delete_data_table_data_column(self, data_table_identifier, data_column_identifier, tenant_url_code, **kwargs):  # noqa: E501
+    def data_column_delete_data_table_data_column(self, body, data_table_identifier, data_column_identifier, tenant_url_code, **kwargs):  # noqa: E501
         """Deletes a column in the table. A layer's table can be used.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.data_column_delete_data_table_data_column(data_table_identifier, data_column_identifier, tenant_url_code, async_req=True)
+        >>> thread = api.data_column_delete_data_table_data_column(body, data_table_identifier, data_column_identifier, tenant_url_code, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
+        :param DeleteDataColumnParameter body: (required)
         :param str data_table_identifier: (required)
         :param str data_column_identifier: (required)
         :param str tenant_url_code: (required)
-        :return: None
+        :return: DeleteDataColumnResponse
                  If the method is called asynchronously,
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.data_column_delete_data_table_data_column_with_http_info(data_table_identifier, data_column_identifier, tenant_url_code, **kwargs)  # noqa: E501
+            return self.data_column_delete_data_table_data_column_with_http_info(body, data_table_identifier, data_column_identifier, tenant_url_code, **kwargs)  # noqa: E501
         else:
-            (data) = self.data_column_delete_data_table_data_column_with_http_info(data_table_identifier, data_column_identifier, tenant_url_code, **kwargs)  # noqa: E501
+            (data) = self.data_column_delete_data_table_data_column_with_http_info(body, data_table_identifier, data_column_identifier, tenant_url_code, **kwargs)  # noqa: E501
             return data
 
-    def data_column_delete_data_table_data_column_with_http_info(self, data_table_identifier, data_column_identifier, tenant_url_code, **kwargs):  # noqa: E501
+    def data_column_delete_data_table_data_column_with_http_info(self, body, data_table_identifier, data_column_identifier, tenant_url_code, **kwargs):  # noqa: E501
         """Deletes a column in the table. A layer's table can be used.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.data_column_delete_data_table_data_column_with_http_info(data_table_identifier, data_column_identifier, tenant_url_code, async_req=True)
+        >>> thread = api.data_column_delete_data_table_data_column_with_http_info(body, data_table_identifier, data_column_identifier, tenant_url_code, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
+        :param DeleteDataColumnParameter body: (required)
         :param str data_table_identifier: (required)
         :param str data_column_identifier: (required)
         :param str tenant_url_code: (required)
-        :return: None
+        :return: DeleteDataColumnResponse
                  If the method is called asynchronously,
                  returns the request thread.
         """
 
-        all_params = ['data_table_identifier', 'data_column_identifier', 'tenant_url_code']  # noqa: E501
+        all_params = ['body', 'data_table_identifier', 'data_column_identifier', 'tenant_url_code']  # noqa: E501
         all_params.append('async_req')
         all_params.append('_return_http_data_only')
         all_params.append('_preload_content')
@@ -434,6 +436,10 @@ class DataColumnApi(object):
                 )
             params[key] = val
         del params['kwargs']
+        # verify the required parameter 'body' is set
+        if ('body' not in params or
+                params['body'] is None):
+            raise ValueError("Missing the required parameter `body` when calling `data_column_delete_data_table_data_column`")  # noqa: E501
         # verify the required parameter 'data_table_identifier' is set
         if ('data_table_identifier' not in params or
                 params['data_table_identifier'] is None):
@@ -465,6 +471,16 @@ class DataColumnApi(object):
         local_var_files = {}
 
         body_params = None
+        if 'body' in params:
+            body_params = params['body']
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
+            ['application/json'])  # noqa: E501
+
         # Authentication setting
         auth_settings = ['apiKey', 'bearer', 'secretKey']  # noqa: E501
 
@@ -476,7 +492,7 @@ class DataColumnApi(object):
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type=None,  # noqa: E501
+            response_type='DeleteDataColumnResponse',  # noqa: E501
             auth_settings=auth_settings,
             async_req=params.get('async_req'),
             _return_http_data_only=params.get('_return_http_data_only'),
@@ -484,47 +500,49 @@ class DataColumnApi(object):
             _request_timeout=params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def data_column_delete_layer_data_column(self, layer_identifier, data_column_identifier, tenant_url_code, **kwargs):  # noqa: E501
+    def data_column_delete_layer_data_column(self, body, layer_identifier, data_column_identifier, tenant_url_code, **kwargs):  # noqa: E501
         """Deletes a column in the layer.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.data_column_delete_layer_data_column(layer_identifier, data_column_identifier, tenant_url_code, async_req=True)
+        >>> thread = api.data_column_delete_layer_data_column(body, layer_identifier, data_column_identifier, tenant_url_code, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
+        :param DeleteDataColumnParameter body: (required)
         :param str layer_identifier: (required)
         :param str data_column_identifier: (required)
         :param str tenant_url_code: (required)
-        :return: None
+        :return: DeleteDataColumnResponse
                  If the method is called asynchronously,
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.data_column_delete_layer_data_column_with_http_info(layer_identifier, data_column_identifier, tenant_url_code, **kwargs)  # noqa: E501
+            return self.data_column_delete_layer_data_column_with_http_info(body, layer_identifier, data_column_identifier, tenant_url_code, **kwargs)  # noqa: E501
         else:
-            (data) = self.data_column_delete_layer_data_column_with_http_info(layer_identifier, data_column_identifier, tenant_url_code, **kwargs)  # noqa: E501
+            (data) = self.data_column_delete_layer_data_column_with_http_info(body, layer_identifier, data_column_identifier, tenant_url_code, **kwargs)  # noqa: E501
             return data
 
-    def data_column_delete_layer_data_column_with_http_info(self, layer_identifier, data_column_identifier, tenant_url_code, **kwargs):  # noqa: E501
+    def data_column_delete_layer_data_column_with_http_info(self, body, layer_identifier, data_column_identifier, tenant_url_code, **kwargs):  # noqa: E501
         """Deletes a column in the layer.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.data_column_delete_layer_data_column_with_http_info(layer_identifier, data_column_identifier, tenant_url_code, async_req=True)
+        >>> thread = api.data_column_delete_layer_data_column_with_http_info(body, layer_identifier, data_column_identifier, tenant_url_code, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
+        :param DeleteDataColumnParameter body: (required)
         :param str layer_identifier: (required)
         :param str data_column_identifier: (required)
         :param str tenant_url_code: (required)
-        :return: None
+        :return: DeleteDataColumnResponse
                  If the method is called asynchronously,
                  returns the request thread.
         """
 
-        all_params = ['layer_identifier', 'data_column_identifier', 'tenant_url_code']  # noqa: E501
+        all_params = ['body', 'layer_identifier', 'data_column_identifier', 'tenant_url_code']  # noqa: E501
         all_params.append('async_req')
         all_params.append('_return_http_data_only')
         all_params.append('_preload_content')
@@ -539,6 +557,10 @@ class DataColumnApi(object):
                 )
             params[key] = val
         del params['kwargs']
+        # verify the required parameter 'body' is set
+        if ('body' not in params or
+                params['body'] is None):
+            raise ValueError("Missing the required parameter `body` when calling `data_column_delete_layer_data_column`")  # noqa: E501
         # verify the required parameter 'layer_identifier' is set
         if ('layer_identifier' not in params or
                 params['layer_identifier'] is None):
@@ -570,6 +592,16 @@ class DataColumnApi(object):
         local_var_files = {}
 
         body_params = None
+        if 'body' in params:
+            body_params = params['body']
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
+            ['application/json'])  # noqa: E501
+
         # Authentication setting
         auth_settings = ['apiKey', 'bearer', 'secretKey']  # noqa: E501
 
@@ -581,7 +613,7 @@ class DataColumnApi(object):
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type=None,  # noqa: E501
+            response_type='DeleteDataColumnResponse',  # noqa: E501
             auth_settings=auth_settings,
             async_req=params.get('async_req'),
             _return_http_data_only=params.get('_return_http_data_only'),
@@ -600,6 +632,7 @@ class DataColumnApi(object):
         :param async_req bool
         :param str layer_identifier: (required)
         :param str tenant_url_code: (required)
+        :param bool include_joined_columns: Also returns the editable columns of the one-to-one tables joined to the layer, with the name of their table in `DataTableName`.
         :return: list[DataColumn]
                  If the method is called asynchronously,
                  returns the request thread.
@@ -622,12 +655,13 @@ class DataColumnApi(object):
         :param async_req bool
         :param str layer_identifier: (required)
         :param str tenant_url_code: (required)
+        :param bool include_joined_columns: Also returns the editable columns of the one-to-one tables joined to the layer, with the name of their table in `DataTableName`.
         :return: list[DataColumn]
                  If the method is called asynchronously,
                  returns the request thread.
         """
 
-        all_params = ['layer_identifier', 'tenant_url_code']  # noqa: E501
+        all_params = ['layer_identifier', 'tenant_url_code', 'include_joined_columns']  # noqa: E501
         all_params.append('async_req')
         all_params.append('_return_http_data_only')
         all_params.append('_preload_content')
@@ -660,6 +694,8 @@ class DataColumnApi(object):
             path_params['tenantUrlCode'] = params['tenant_url_code']  # noqa: E501
 
         query_params = []
+        if 'include_joined_columns' in params:
+            query_params.append(('includeJoinedColumns', params['include_joined_columns']))  # noqa: E501
 
         header_params = {}
 
@@ -683,6 +719,107 @@ class DataColumnApi(object):
             post_params=form_params,
             files=local_var_files,
             response_type='list[DataColumn]',  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=params.get('async_req'),
+            _return_http_data_only=params.get('_return_http_data_only'),
+            _preload_content=params.get('_preload_content', True),
+            _request_timeout=params.get('_request_timeout'),
+            collection_formats=collection_formats)
+
+    def data_column_get_custom_calculated_values(self, data_column_id, tenant_url_code, **kwargs):  # noqa: E501
+        """Gets a column's custom calculated formula (raw SQL OverridenExpression). Superadministrators only.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.data_column_get_custom_calculated_values(data_column_id, tenant_url_code, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool
+        :param str data_column_id: (required)
+        :param str tenant_url_code: (required)
+        :return: CustomCalculatedValuesResponse
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+        kwargs['_return_http_data_only'] = True
+        if kwargs.get('async_req'):
+            return self.data_column_get_custom_calculated_values_with_http_info(data_column_id, tenant_url_code, **kwargs)  # noqa: E501
+        else:
+            (data) = self.data_column_get_custom_calculated_values_with_http_info(data_column_id, tenant_url_code, **kwargs)  # noqa: E501
+            return data
+
+    def data_column_get_custom_calculated_values_with_http_info(self, data_column_id, tenant_url_code, **kwargs):  # noqa: E501
+        """Gets a column's custom calculated formula (raw SQL OverridenExpression). Superadministrators only.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.data_column_get_custom_calculated_values_with_http_info(data_column_id, tenant_url_code, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool
+        :param str data_column_id: (required)
+        :param str tenant_url_code: (required)
+        :return: CustomCalculatedValuesResponse
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+
+        all_params = ['data_column_id', 'tenant_url_code']  # noqa: E501
+        all_params.append('async_req')
+        all_params.append('_return_http_data_only')
+        all_params.append('_preload_content')
+        all_params.append('_request_timeout')
+
+        params = locals()
+        for key, val in six.iteritems(params['kwargs']):
+            if key not in all_params:
+                raise TypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method data_column_get_custom_calculated_values" % key
+                )
+            params[key] = val
+        del params['kwargs']
+        # verify the required parameter 'data_column_id' is set
+        if ('data_column_id' not in params or
+                params['data_column_id'] is None):
+            raise ValueError("Missing the required parameter `data_column_id` when calling `data_column_get_custom_calculated_values`")  # noqa: E501
+        # verify the required parameter 'tenant_url_code' is set
+        if ('tenant_url_code' not in params or
+                params['tenant_url_code'] is None):
+            raise ValueError("Missing the required parameter `tenant_url_code` when calling `data_column_get_custom_calculated_values`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if 'data_column_id' in params:
+            path_params['dataColumnId'] = params['data_column_id']  # noqa: E501
+        if 'tenant_url_code' in params:
+            path_params['tenantUrlCode'] = params['tenant_url_code']  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['apiKey', 'bearer', 'secretKey']  # noqa: E501
+
+        return self.api_client.call_api(
+            '/{tenantUrlCode}/api/v2/DataColumn/{dataColumnId}/custom-calculated-values', 'GET',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='CustomCalculatedValuesResponse',  # noqa: E501
             auth_settings=auth_settings,
             async_req=params.get('async_req'),
             _return_http_data_only=params.get('_return_http_data_only'),
@@ -1551,6 +1688,119 @@ class DataColumnApi(object):
             post_params=form_params,
             files=local_var_files,
             response_type='CalculatedValuesUpdateResponse',  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=params.get('async_req'),
+            _return_http_data_only=params.get('_return_http_data_only'),
+            _preload_content=params.get('_preload_content', True),
+            _request_timeout=params.get('_request_timeout'),
+            collection_formats=collection_formats)
+
+    def data_column_update_custom_calculated_values(self, body, data_column_id, tenant_url_code, **kwargs):  # noqa: E501
+        """Sets or clears a column's custom calculated formula (raw SQL OverridenExpression). Superadministrators only. Column references may use @ColumnId and/or quoted database names; @ColumnId is expanded before validation and storage. Expressions are validated for unsafe constructs and dry-run against the table before saving.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.data_column_update_custom_calculated_values(body, data_column_id, tenant_url_code, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool
+        :param CustomCalculatedValuesUpdateParameter body: (required)
+        :param str data_column_id: (required)
+        :param str tenant_url_code: (required)
+        :return: CustomCalculatedValuesResponse
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+        kwargs['_return_http_data_only'] = True
+        if kwargs.get('async_req'):
+            return self.data_column_update_custom_calculated_values_with_http_info(body, data_column_id, tenant_url_code, **kwargs)  # noqa: E501
+        else:
+            (data) = self.data_column_update_custom_calculated_values_with_http_info(body, data_column_id, tenant_url_code, **kwargs)  # noqa: E501
+            return data
+
+    def data_column_update_custom_calculated_values_with_http_info(self, body, data_column_id, tenant_url_code, **kwargs):  # noqa: E501
+        """Sets or clears a column's custom calculated formula (raw SQL OverridenExpression). Superadministrators only. Column references may use @ColumnId and/or quoted database names; @ColumnId is expanded before validation and storage. Expressions are validated for unsafe constructs and dry-run against the table before saving.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.data_column_update_custom_calculated_values_with_http_info(body, data_column_id, tenant_url_code, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool
+        :param CustomCalculatedValuesUpdateParameter body: (required)
+        :param str data_column_id: (required)
+        :param str tenant_url_code: (required)
+        :return: CustomCalculatedValuesResponse
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+
+        all_params = ['body', 'data_column_id', 'tenant_url_code']  # noqa: E501
+        all_params.append('async_req')
+        all_params.append('_return_http_data_only')
+        all_params.append('_preload_content')
+        all_params.append('_request_timeout')
+
+        params = locals()
+        for key, val in six.iteritems(params['kwargs']):
+            if key not in all_params:
+                raise TypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method data_column_update_custom_calculated_values" % key
+                )
+            params[key] = val
+        del params['kwargs']
+        # verify the required parameter 'body' is set
+        if ('body' not in params or
+                params['body'] is None):
+            raise ValueError("Missing the required parameter `body` when calling `data_column_update_custom_calculated_values`")  # noqa: E501
+        # verify the required parameter 'data_column_id' is set
+        if ('data_column_id' not in params or
+                params['data_column_id'] is None):
+            raise ValueError("Missing the required parameter `data_column_id` when calling `data_column_update_custom_calculated_values`")  # noqa: E501
+        # verify the required parameter 'tenant_url_code' is set
+        if ('tenant_url_code' not in params or
+                params['tenant_url_code'] is None):
+            raise ValueError("Missing the required parameter `tenant_url_code` when calling `data_column_update_custom_calculated_values`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if 'data_column_id' in params:
+            path_params['dataColumnId'] = params['data_column_id']  # noqa: E501
+        if 'tenant_url_code' in params:
+            path_params['tenantUrlCode'] = params['tenant_url_code']  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if 'body' in params:
+            body_params = params['body']
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
+            ['application/json'])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['apiKey', 'bearer', 'secretKey']  # noqa: E501
+
+        return self.api_client.call_api(
+            '/{tenantUrlCode}/api/v2/DataColumn/{dataColumnId}/custom-calculated-values', 'PATCH',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='CustomCalculatedValuesResponse',  # noqa: E501
             auth_settings=auth_settings,
             async_req=params.get('async_req'),
             _return_http_data_only=params.get('_return_http_data_only'),

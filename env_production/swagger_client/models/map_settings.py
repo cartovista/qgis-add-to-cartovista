@@ -32,8 +32,13 @@ class MapSettings(object):
         'area_unit': 'str',
         'zoom_on_map_load': 'bool',
         'lazy_loading': 'bool',
+        'maximum_extent': 'OneOfMapSettingsMaximumExtent',
+        'use_maximum_extent_as_region_of_interest': 'bool',
         'zoom_restrictions': 'ZoomRestrictionSettings',
-        'scalebar_visible': 'bool'
+        'scalebar_visible': 'bool',
+        'export_data': 'bool',
+        'preserve_map_extent_between_slides': 'bool',
+        'initial_view_layer_id': 'str'
     }
 
     attribute_map = {
@@ -41,18 +46,28 @@ class MapSettings(object):
         'area_unit': 'areaUnit',
         'zoom_on_map_load': 'zoomOnMapLoad',
         'lazy_loading': 'lazyLoading',
+        'maximum_extent': 'maximumExtent',
+        'use_maximum_extent_as_region_of_interest': 'useMaximumExtentAsRegionOfInterest',
         'zoom_restrictions': 'zoomRestrictions',
-        'scalebar_visible': 'scalebarVisible'
+        'scalebar_visible': 'scalebarVisible',
+        'export_data': 'exportData',
+        'preserve_map_extent_between_slides': 'preserveMapExtentBetweenSlides',
+        'initial_view_layer_id': 'initialViewLayerId'
     }
 
-    def __init__(self, distance_unit=None, area_unit=None, zoom_on_map_load=None, lazy_loading=None, zoom_restrictions=None, scalebar_visible=None):  # noqa: E501
+    def __init__(self, distance_unit=None, area_unit=None, zoom_on_map_load=None, lazy_loading=None, maximum_extent=None, use_maximum_extent_as_region_of_interest=None, zoom_restrictions=None, scalebar_visible=None, export_data=None, preserve_map_extent_between_slides=None, initial_view_layer_id=None):  # noqa: E501
         """MapSettings - a model defined in Swagger"""  # noqa: E501
         self._distance_unit = None
         self._area_unit = None
         self._zoom_on_map_load = None
         self._lazy_loading = None
+        self._maximum_extent = None
+        self._use_maximum_extent_as_region_of_interest = None
         self._zoom_restrictions = None
         self._scalebar_visible = None
+        self._export_data = None
+        self._preserve_map_extent_between_slides = None
+        self._initial_view_layer_id = None
         self.discriminator = None
         if distance_unit is not None:
             self.distance_unit = distance_unit
@@ -62,10 +77,20 @@ class MapSettings(object):
             self.zoom_on_map_load = zoom_on_map_load
         if lazy_loading is not None:
             self.lazy_loading = lazy_loading
+        if maximum_extent is not None:
+            self.maximum_extent = maximum_extent
+        if use_maximum_extent_as_region_of_interest is not None:
+            self.use_maximum_extent_as_region_of_interest = use_maximum_extent_as_region_of_interest
         if zoom_restrictions is not None:
             self.zoom_restrictions = zoom_restrictions
         if scalebar_visible is not None:
             self.scalebar_visible = scalebar_visible
+        if export_data is not None:
+            self.export_data = export_data
+        if preserve_map_extent_between_slides is not None:
+            self.preserve_map_extent_between_slides = preserve_map_extent_between_slides
+        if initial_view_layer_id is not None:
+            self.initial_view_layer_id = initial_view_layer_id
 
     @property
     def distance_unit(self):
@@ -152,6 +177,50 @@ class MapSettings(object):
         self._lazy_loading = lazy_loading
 
     @property
+    def maximum_extent(self):
+        """Gets the maximum_extent of this MapSettings.  # noqa: E501
+
+
+        :return: The maximum_extent of this MapSettings.  # noqa: E501
+        :rtype: OneOfMapSettingsMaximumExtent
+        """
+        return self._maximum_extent
+
+    @maximum_extent.setter
+    def maximum_extent(self, maximum_extent):
+        """Sets the maximum_extent of this MapSettings.
+
+
+        :param maximum_extent: The maximum_extent of this MapSettings.  # noqa: E501
+        :type: OneOfMapSettingsMaximumExtent
+        """
+
+        self._maximum_extent = maximum_extent
+
+    @property
+    def use_maximum_extent_as_region_of_interest(self):
+        """Gets the use_maximum_extent_as_region_of_interest of this MapSettings.  # noqa: E501
+
+        When true, MaximumExtent is a region of interest that the view center must stay inside. The view may extend past the region, and it may zoom out without limit. When false, the view stays inside the maximum extent.  # noqa: E501
+
+        :return: The use_maximum_extent_as_region_of_interest of this MapSettings.  # noqa: E501
+        :rtype: bool
+        """
+        return self._use_maximum_extent_as_region_of_interest
+
+    @use_maximum_extent_as_region_of_interest.setter
+    def use_maximum_extent_as_region_of_interest(self, use_maximum_extent_as_region_of_interest):
+        """Sets the use_maximum_extent_as_region_of_interest of this MapSettings.
+
+        When true, MaximumExtent is a region of interest that the view center must stay inside. The view may extend past the region, and it may zoom out without limit. When false, the view stays inside the maximum extent.  # noqa: E501
+
+        :param use_maximum_extent_as_region_of_interest: The use_maximum_extent_as_region_of_interest of this MapSettings.  # noqa: E501
+        :type: bool
+        """
+
+        self._use_maximum_extent_as_region_of_interest = use_maximum_extent_as_region_of_interest
+
+    @property
     def zoom_restrictions(self):
         """Gets the zoom_restrictions of this MapSettings.  # noqa: E501
 
@@ -192,6 +261,69 @@ class MapSettings(object):
         """
 
         self._scalebar_visible = scalebar_visible
+
+    @property
+    def export_data(self):
+        """Gets the export_data of this MapSettings.  # noqa: E501
+
+
+        :return: The export_data of this MapSettings.  # noqa: E501
+        :rtype: bool
+        """
+        return self._export_data
+
+    @export_data.setter
+    def export_data(self, export_data):
+        """Sets the export_data of this MapSettings.
+
+
+        :param export_data: The export_data of this MapSettings.  # noqa: E501
+        :type: bool
+        """
+
+        self._export_data = export_data
+
+    @property
+    def preserve_map_extent_between_slides(self):
+        """Gets the preserve_map_extent_between_slides of this MapSettings.  # noqa: E501
+
+
+        :return: The preserve_map_extent_between_slides of this MapSettings.  # noqa: E501
+        :rtype: bool
+        """
+        return self._preserve_map_extent_between_slides
+
+    @preserve_map_extent_between_slides.setter
+    def preserve_map_extent_between_slides(self, preserve_map_extent_between_slides):
+        """Sets the preserve_map_extent_between_slides of this MapSettings.
+
+
+        :param preserve_map_extent_between_slides: The preserve_map_extent_between_slides of this MapSettings.  # noqa: E501
+        :type: bool
+        """
+
+        self._preserve_map_extent_between_slides = preserve_map_extent_between_slides
+
+    @property
+    def initial_view_layer_id(self):
+        """Gets the initial_view_layer_id of this MapSettings.  # noqa: E501
+
+
+        :return: The initial_view_layer_id of this MapSettings.  # noqa: E501
+        :rtype: str
+        """
+        return self._initial_view_layer_id
+
+    @initial_view_layer_id.setter
+    def initial_view_layer_id(self, initial_view_layer_id):
+        """Sets the initial_view_layer_id of this MapSettings.
+
+
+        :param initial_view_layer_id: The initial_view_layer_id of this MapSettings.  # noqa: E501
+        :type: str
+        """
+
+        self._initial_view_layer_id = initial_view_layer_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

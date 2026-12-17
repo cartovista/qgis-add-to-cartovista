@@ -47,6 +47,8 @@ class FlatFileColumnDTO(object):
         'not_availablevalues': 'bool',
         'value_to_convert': 'float',
         'aggregation_type': 'AggregationType',
+        'date_format': 'DateFormat',
+        'separate_thousands': 'bool',
         'format_data_type': 'OneOfFlatFileColumnDTOFormatDataType'
     }
 
@@ -70,10 +72,12 @@ class FlatFileColumnDTO(object):
         'not_availablevalues': 'notAvailablevalues',
         'value_to_convert': 'valueToConvert',
         'aggregation_type': 'aggregationType',
+        'date_format': 'dateFormat',
+        'separate_thousands': 'separateThousands',
         'format_data_type': 'formatDataType'
     }
 
-    def __init__(self, id=None, ogr_field_type=None, name=None, original_name=None, description=None, is_empty=None, metadata=None, units=None, unit_placement=None, values=None, column_number=None, data_type=None, unremovable=None, precision=None, round_to_precision=None, mappable=None, not_availablevalues=None, value_to_convert=None, aggregation_type=None, format_data_type=None):  # noqa: E501
+    def __init__(self, id=None, ogr_field_type=None, name=None, original_name=None, description=None, is_empty=None, metadata=None, units=None, unit_placement=None, values=None, column_number=None, data_type=None, unremovable=None, precision=None, round_to_precision=None, mappable=None, not_availablevalues=None, value_to_convert=None, aggregation_type=None, date_format=None, separate_thousands=None, format_data_type=None):  # noqa: E501
         """FlatFileColumnDTO - a model defined in Swagger"""  # noqa: E501
         self._id = None
         self._ogr_field_type = None
@@ -94,6 +98,8 @@ class FlatFileColumnDTO(object):
         self._not_availablevalues = None
         self._value_to_convert = None
         self._aggregation_type = None
+        self._date_format = None
+        self._separate_thousands = None
         self._format_data_type = None
         self.discriminator = None
         if id is not None:
@@ -134,6 +140,10 @@ class FlatFileColumnDTO(object):
             self.value_to_convert = value_to_convert
         if aggregation_type is not None:
             self.aggregation_type = aggregation_type
+        if date_format is not None:
+            self.date_format = date_format
+        if separate_thousands is not None:
+            self.separate_thousands = separate_thousands
         if format_data_type is not None:
             self.format_data_type = format_data_type
 
@@ -541,6 +551,48 @@ class FlatFileColumnDTO(object):
         """
 
         self._aggregation_type = aggregation_type
+
+    @property
+    def date_format(self):
+        """Gets the date_format of this FlatFileColumnDTO.  # noqa: E501
+
+
+        :return: The date_format of this FlatFileColumnDTO.  # noqa: E501
+        :rtype: DateFormat
+        """
+        return self._date_format
+
+    @date_format.setter
+    def date_format(self, date_format):
+        """Sets the date_format of this FlatFileColumnDTO.
+
+
+        :param date_format: The date_format of this FlatFileColumnDTO.  # noqa: E501
+        :type: DateFormat
+        """
+
+        self._date_format = date_format
+
+    @property
+    def separate_thousands(self):
+        """Gets the separate_thousands of this FlatFileColumnDTO.  # noqa: E501
+
+
+        :return: The separate_thousands of this FlatFileColumnDTO.  # noqa: E501
+        :rtype: bool
+        """
+        return self._separate_thousands
+
+    @separate_thousands.setter
+    def separate_thousands(self, separate_thousands):
+        """Sets the separate_thousands of this FlatFileColumnDTO.
+
+
+        :param separate_thousands: The separate_thousands of this FlatFileColumnDTO.  # noqa: E501
+        :type: bool
+        """
+
+        self._separate_thousands = separate_thousands
 
     @property
     def format_data_type(self):

@@ -31,22 +31,28 @@ class HeatmapSettingsDetails(object):
         'settings': 'OneOfHeatmapSettingsDetailsSettings',
         'default_settings': 'DefaultHeatmapSettings',
         'layer': 'Layer',
-        'columns': 'list[DataColumn]'
+        'columns': 'list[DataColumn]',
+        'clip_layers': 'list[HeatmapClipLayer]',
+        'clip_pixel_size': 'OneOfHeatmapSettingsDetailsClipPixelSize'
     }
 
     attribute_map = {
         'settings': 'settings',
         'default_settings': 'defaultSettings',
         'layer': 'layer',
-        'columns': 'columns'
+        'columns': 'columns',
+        'clip_layers': 'clipLayers',
+        'clip_pixel_size': 'clipPixelSize'
     }
 
-    def __init__(self, settings=None, default_settings=None, layer=None, columns=None):  # noqa: E501
+    def __init__(self, settings=None, default_settings=None, layer=None, columns=None, clip_layers=None, clip_pixel_size=None):  # noqa: E501
         """HeatmapSettingsDetails - a model defined in Swagger"""  # noqa: E501
         self._settings = None
         self._default_settings = None
         self._layer = None
         self._columns = None
+        self._clip_layers = None
+        self._clip_pixel_size = None
         self.discriminator = None
         if settings is not None:
             self.settings = settings
@@ -56,6 +62,10 @@ class HeatmapSettingsDetails(object):
             self.layer = layer
         if columns is not None:
             self.columns = columns
+        if clip_layers is not None:
+            self.clip_layers = clip_layers
+        if clip_pixel_size is not None:
+            self.clip_pixel_size = clip_pixel_size
 
     @property
     def settings(self):
@@ -140,6 +150,48 @@ class HeatmapSettingsDetails(object):
         """
 
         self._columns = columns
+
+    @property
+    def clip_layers(self):
+        """Gets the clip_layers of this HeatmapSettingsDetails.  # noqa: E501
+
+
+        :return: The clip_layers of this HeatmapSettingsDetails.  # noqa: E501
+        :rtype: list[HeatmapClipLayer]
+        """
+        return self._clip_layers
+
+    @clip_layers.setter
+    def clip_layers(self, clip_layers):
+        """Sets the clip_layers of this HeatmapSettingsDetails.
+
+
+        :param clip_layers: The clip_layers of this HeatmapSettingsDetails.  # noqa: E501
+        :type: list[HeatmapClipLayer]
+        """
+
+        self._clip_layers = clip_layers
+
+    @property
+    def clip_pixel_size(self):
+        """Gets the clip_pixel_size of this HeatmapSettingsDetails.  # noqa: E501
+
+
+        :return: The clip_pixel_size of this HeatmapSettingsDetails.  # noqa: E501
+        :rtype: OneOfHeatmapSettingsDetailsClipPixelSize
+        """
+        return self._clip_pixel_size
+
+    @clip_pixel_size.setter
+    def clip_pixel_size(self, clip_pixel_size):
+        """Sets the clip_pixel_size of this HeatmapSettingsDetails.
+
+
+        :param clip_pixel_size: The clip_pixel_size of this HeatmapSettingsDetails.  # noqa: E501
+        :type: OneOfHeatmapSettingsDetailsClipPixelSize
+        """
+
+        self._clip_pixel_size = clip_pixel_size
 
     def to_dict(self):
         """Returns the model properties as a dict"""

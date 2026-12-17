@@ -32,7 +32,9 @@ class UpdateHeatmapParameter(object):
         'power': 'float',
         'smoothing': 'float',
         'radius': 'float',
-        'pixel_size': 'int'
+        'pixel_size': 'int',
+        'clip_layer_id': 'str',
+        'remove_footprint': 'bool'
     }
 
     attribute_map = {
@@ -40,16 +42,20 @@ class UpdateHeatmapParameter(object):
         'power': 'power',
         'smoothing': 'smoothing',
         'radius': 'radius',
-        'pixel_size': 'pixelSize'
+        'pixel_size': 'pixelSize',
+        'clip_layer_id': 'clipLayerId',
+        'remove_footprint': 'removeFootprint'
     }
 
-    def __init__(self, column_ids=None, power=None, smoothing=None, radius=None, pixel_size=None):  # noqa: E501
+    def __init__(self, column_ids=None, power=None, smoothing=None, radius=None, pixel_size=None, clip_layer_id=None, remove_footprint=None):  # noqa: E501
         """UpdateHeatmapParameter - a model defined in Swagger"""  # noqa: E501
         self._column_ids = None
         self._power = None
         self._smoothing = None
         self._radius = None
         self._pixel_size = None
+        self._clip_layer_id = None
+        self._remove_footprint = None
         self.discriminator = None
         if column_ids is not None:
             self.column_ids = column_ids
@@ -61,6 +67,10 @@ class UpdateHeatmapParameter(object):
             self.radius = radius
         if pixel_size is not None:
             self.pixel_size = pixel_size
+        if clip_layer_id is not None:
+            self.clip_layer_id = clip_layer_id
+        if remove_footprint is not None:
+            self.remove_footprint = remove_footprint
 
     @property
     def column_ids(self):
@@ -166,6 +176,48 @@ class UpdateHeatmapParameter(object):
         """
 
         self._pixel_size = pixel_size
+
+    @property
+    def clip_layer_id(self):
+        """Gets the clip_layer_id of this UpdateHeatmapParameter.  # noqa: E501
+
+
+        :return: The clip_layer_id of this UpdateHeatmapParameter.  # noqa: E501
+        :rtype: str
+        """
+        return self._clip_layer_id
+
+    @clip_layer_id.setter
+    def clip_layer_id(self, clip_layer_id):
+        """Sets the clip_layer_id of this UpdateHeatmapParameter.
+
+
+        :param clip_layer_id: The clip_layer_id of this UpdateHeatmapParameter.  # noqa: E501
+        :type: str
+        """
+
+        self._clip_layer_id = clip_layer_id
+
+    @property
+    def remove_footprint(self):
+        """Gets the remove_footprint of this UpdateHeatmapParameter.  # noqa: E501
+
+
+        :return: The remove_footprint of this UpdateHeatmapParameter.  # noqa: E501
+        :rtype: bool
+        """
+        return self._remove_footprint
+
+    @remove_footprint.setter
+    def remove_footprint(self, remove_footprint):
+        """Sets the remove_footprint of this UpdateHeatmapParameter.
+
+
+        :param remove_footprint: The remove_footprint of this UpdateHeatmapParameter.  # noqa: E501
+        :type: bool
+        """
+
+        self._remove_footprint = remove_footprint
 
     def to_dict(self):
         """Returns the model properties as a dict"""

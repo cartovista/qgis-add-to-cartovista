@@ -26,7 +26,9 @@ class SecurityProvider(object):
     """
     CARTOVISTA = "CartoVista"
     GOOGLE = "Google"
-    OPENIDCONNECT = "OpenIdConnect"
+    ENTRAID = "EntraID"
+    AUTH0 = "Auth0"
+    OKTA = "Okta"
     """
     Attributes:
       swagger_types (dict): The key is attribute name
