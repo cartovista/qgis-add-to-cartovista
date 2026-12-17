@@ -110,7 +110,7 @@ class StyleThemeServicesApi(object):
         auth_settings = ['apiKey', 'bearer', 'secretKey']  # noqa: E501
 
         return self.api_client.call_api(
-            '/StyleThemeServices/GetStyleSheetViewer', 'GET',
+            '/{tenantUrlCode}/WebPortalServices/StyleThemeServices/GetStyleSheetViewer', 'GET',
             path_params,
             query_params,
             header_params,
@@ -203,7 +203,7 @@ class StyleThemeServicesApi(object):
         auth_settings = ['apiKey', 'bearer', 'secretKey']  # noqa: E501
 
         return self.api_client.call_api(
-            '/{tenantUrlCode}/WebPortalServices/StyleThemeServices/GetStyleSheetViewer', 'GET',
+            '/StyleThemeServices/GetStyleSheetViewer', 'GET',
             path_params,
             query_params,
             header_params,

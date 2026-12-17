@@ -28,6 +28,7 @@ from add_to_cartovista.swagger_client.api.map_api import MapApi
 from add_to_cartovista.swagger_client.api.o_auth_api import OAuthApi
 from add_to_cartovista.swagger_client.api.ogc_api import OGCApi
 from add_to_cartovista.swagger_client.api.organization_api import OrganizationApi
+from add_to_cartovista.swagger_client.api.pmt_api import PMTApi
 from add_to_cartovista.swagger_client.api.permission_api import PermissionApi
 from add_to_cartovista.swagger_client.api.poi_analysis_api import PoiAnalysisApi
 from add_to_cartovista.swagger_client.api.portal_api import PortalApi
@@ -40,6 +41,7 @@ from add_to_cartovista.swagger_client.api.symbol_api import SymbolApi
 from add_to_cartovista.swagger_client.api.user_api import UserApi
 from add_to_cartovista.swagger_client.api.vector_services_api import VectorServicesApi
 from add_to_cartovista.swagger_client.api.view_api import ViewApi
+from add_to_cartovista.swagger_client.api.viewer_api import ViewerApi
 from add_to_cartovista.swagger_client.api.web_map_tile_service_api import WebMapTileServiceApi
 from add_to_cartovista.swagger_client.api.wms_api import WmsApi
 from add_to_cartovista.swagger_client.api.wms_settings_api import WmsSettingsApi

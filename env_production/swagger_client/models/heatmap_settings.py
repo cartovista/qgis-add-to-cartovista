@@ -37,7 +37,8 @@ class HeatmapSettings(object):
         'smoothing': 'float',
         'radius': 'float',
         'pixel_size': 'int',
-        'is_generating': 'bool'
+        'is_generating': 'bool',
+        'clip_extent': 'OneOfHeatmapSettingsClipExtent'
     }
 
     attribute_map = {
@@ -50,10 +51,11 @@ class HeatmapSettings(object):
         'smoothing': 'smoothing',
         'radius': 'radius',
         'pixel_size': 'pixelSize',
-        'is_generating': 'isGenerating'
+        'is_generating': 'isGenerating',
+        'clip_extent': 'clipExtent'
     }
 
-    def __init__(self, id=None, layer_id=None, layer_name=None, grid_layer_id=None, columns=None, power=None, smoothing=None, radius=None, pixel_size=None, is_generating=None):  # noqa: E501
+    def __init__(self, id=None, layer_id=None, layer_name=None, grid_layer_id=None, columns=None, power=None, smoothing=None, radius=None, pixel_size=None, is_generating=None, clip_extent=None):  # noqa: E501
         """HeatmapSettings - a model defined in Swagger"""  # noqa: E501
         self._id = None
         self._layer_id = None
@@ -65,6 +67,7 @@ class HeatmapSettings(object):
         self._radius = None
         self._pixel_size = None
         self._is_generating = None
+        self._clip_extent = None
         self.discriminator = None
         if id is not None:
             self.id = id
@@ -86,6 +89,8 @@ class HeatmapSettings(object):
             self.pixel_size = pixel_size
         if is_generating is not None:
             self.is_generating = is_generating
+        if clip_extent is not None:
+            self.clip_extent = clip_extent
 
     @property
     def id(self):
@@ -296,6 +301,27 @@ class HeatmapSettings(object):
         """
 
         self._is_generating = is_generating
+
+    @property
+    def clip_extent(self):
+        """Gets the clip_extent of this HeatmapSettings.  # noqa: E501
+
+
+        :return: The clip_extent of this HeatmapSettings.  # noqa: E501
+        :rtype: OneOfHeatmapSettingsClipExtent
+        """
+        return self._clip_extent
+
+    @clip_extent.setter
+    def clip_extent(self, clip_extent):
+        """Sets the clip_extent of this HeatmapSettings.
+
+
+        :param clip_extent: The clip_extent of this HeatmapSettings.  # noqa: E501
+        :type: OneOfHeatmapSettingsClipExtent
+        """
+
+        self._clip_extent = clip_extent
 
     def to_dict(self):
         """Returns the model properties as a dict"""

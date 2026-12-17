@@ -31,22 +31,25 @@ class ApiInsertReport(object):
         'error_count': 'int',
         'error_details': 'list[ErrorDetail]',
         'create_count': 'int',
-        'inserted_identifiers': 'list[str]'
+        'inserted_identifiers': 'list[str]',
+        'affected_tiles': 'list[MVTCoordinate]'
     }
 
     attribute_map = {
         'error_count': 'errorCount',
         'error_details': 'errorDetails',
         'create_count': 'createCount',
-        'inserted_identifiers': 'insertedIdentifiers'
+        'inserted_identifiers': 'insertedIdentifiers',
+        'affected_tiles': 'affectedTiles'
     }
 
-    def __init__(self, error_count=None, error_details=None, create_count=None, inserted_identifiers=None):  # noqa: E501
+    def __init__(self, error_count=None, error_details=None, create_count=None, inserted_identifiers=None, affected_tiles=None):  # noqa: E501
         """ApiInsertReport - a model defined in Swagger"""  # noqa: E501
         self._error_count = None
         self._error_details = None
         self._create_count = None
         self._inserted_identifiers = None
+        self._affected_tiles = None
         self.discriminator = None
         if error_count is not None:
             self.error_count = error_count
@@ -56,6 +59,8 @@ class ApiInsertReport(object):
             self.create_count = create_count
         if inserted_identifiers is not None:
             self.inserted_identifiers = inserted_identifiers
+        if affected_tiles is not None:
+            self.affected_tiles = affected_tiles
 
     @property
     def error_count(self):
@@ -140,6 +145,27 @@ class ApiInsertReport(object):
         """
 
         self._inserted_identifiers = inserted_identifiers
+
+    @property
+    def affected_tiles(self):
+        """Gets the affected_tiles of this ApiInsertReport.  # noqa: E501
+
+
+        :return: The affected_tiles of this ApiInsertReport.  # noqa: E501
+        :rtype: list[MVTCoordinate]
+        """
+        return self._affected_tiles
+
+    @affected_tiles.setter
+    def affected_tiles(self, affected_tiles):
+        """Sets the affected_tiles of this ApiInsertReport.
+
+
+        :param affected_tiles: The affected_tiles of this ApiInsertReport.  # noqa: E501
+        :type: list[MVTCoordinate]
+        """
+
+        self._affected_tiles = affected_tiles
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -33,6 +33,8 @@ class CreateHeatmapParameter(object):
         'smoothing': 'float',
         'radius': 'float',
         'pixel_size': 'int',
+        'clip_layer_id': 'str',
+        'remove_footprint': 'bool',
         'name': 'str',
         'unit': 'str'
     }
@@ -43,17 +45,21 @@ class CreateHeatmapParameter(object):
         'smoothing': 'smoothing',
         'radius': 'radius',
         'pixel_size': 'pixelSize',
+        'clip_layer_id': 'clipLayerId',
+        'remove_footprint': 'removeFootprint',
         'name': 'name',
         'unit': 'unit'
     }
 
-    def __init__(self, column_ids=None, power=None, smoothing=None, radius=None, pixel_size=None, name=None, unit=None):  # noqa: E501
+    def __init__(self, column_ids=None, power=None, smoothing=None, radius=None, pixel_size=None, clip_layer_id=None, remove_footprint=None, name=None, unit=None):  # noqa: E501
         """CreateHeatmapParameter - a model defined in Swagger"""  # noqa: E501
         self._column_ids = None
         self._power = None
         self._smoothing = None
         self._radius = None
         self._pixel_size = None
+        self._clip_layer_id = None
+        self._remove_footprint = None
         self._name = None
         self._unit = None
         self.discriminator = None
@@ -67,6 +73,10 @@ class CreateHeatmapParameter(object):
             self.radius = radius
         if pixel_size is not None:
             self.pixel_size = pixel_size
+        if clip_layer_id is not None:
+            self.clip_layer_id = clip_layer_id
+        if remove_footprint is not None:
+            self.remove_footprint = remove_footprint
         if name is not None:
             self.name = name
         if unit is not None:
@@ -176,6 +186,48 @@ class CreateHeatmapParameter(object):
         """
 
         self._pixel_size = pixel_size
+
+    @property
+    def clip_layer_id(self):
+        """Gets the clip_layer_id of this CreateHeatmapParameter.  # noqa: E501
+
+
+        :return: The clip_layer_id of this CreateHeatmapParameter.  # noqa: E501
+        :rtype: str
+        """
+        return self._clip_layer_id
+
+    @clip_layer_id.setter
+    def clip_layer_id(self, clip_layer_id):
+        """Sets the clip_layer_id of this CreateHeatmapParameter.
+
+
+        :param clip_layer_id: The clip_layer_id of this CreateHeatmapParameter.  # noqa: E501
+        :type: str
+        """
+
+        self._clip_layer_id = clip_layer_id
+
+    @property
+    def remove_footprint(self):
+        """Gets the remove_footprint of this CreateHeatmapParameter.  # noqa: E501
+
+
+        :return: The remove_footprint of this CreateHeatmapParameter.  # noqa: E501
+        :rtype: bool
+        """
+        return self._remove_footprint
+
+    @remove_footprint.setter
+    def remove_footprint(self, remove_footprint):
+        """Sets the remove_footprint of this CreateHeatmapParameter.
+
+
+        :param remove_footprint: The remove_footprint of this CreateHeatmapParameter.  # noqa: E501
+        :type: bool
+        """
+
+        self._remove_footprint = remove_footprint
 
     @property
     def name(self):

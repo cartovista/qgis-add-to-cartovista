@@ -42,7 +42,9 @@ class FinalizeColumnUploadParameters(object):
         'aggregation_type': 'AggregationType',
         'description': 'str',
         'metadata': 'str',
-        'column_number': 'int'
+        'column_number': 'int',
+        'date_format': 'DateFormat',
+        'separate_thousands': 'bool'
     }
 
     attribute_map = {
@@ -60,10 +62,12 @@ class FinalizeColumnUploadParameters(object):
         'aggregation_type': 'aggregationType',
         'description': 'description',
         'metadata': 'metadata',
-        'column_number': 'columnNumber'
+        'column_number': 'columnNumber',
+        'date_format': 'dateFormat',
+        'separate_thousands': 'separateThousands'
     }
 
-    def __init__(self, original_name=None, name=None, carto_vista_data_type=None, original_carto_vista_data_type=None, precision=None, round_to_precision=None, units=None, unit_placement=None, not_available_values=None, value_to_convert=None, mappable=None, aggregation_type=None, description=None, metadata=None, column_number=None):  # noqa: E501
+    def __init__(self, original_name=None, name=None, carto_vista_data_type=None, original_carto_vista_data_type=None, precision=None, round_to_precision=None, units=None, unit_placement=None, not_available_values=None, value_to_convert=None, mappable=None, aggregation_type=None, description=None, metadata=None, column_number=None, date_format=None, separate_thousands=None):  # noqa: E501
         """FinalizeColumnUploadParameters - a model defined in Swagger"""  # noqa: E501
         self._original_name = None
         self._name = None
@@ -80,6 +84,8 @@ class FinalizeColumnUploadParameters(object):
         self._description = None
         self._metadata = None
         self._column_number = None
+        self._date_format = None
+        self._separate_thousands = None
         self.discriminator = None
         if original_name is not None:
             self.original_name = original_name
@@ -111,6 +117,10 @@ class FinalizeColumnUploadParameters(object):
             self.metadata = metadata
         if column_number is not None:
             self.column_number = column_number
+        if date_format is not None:
+            self.date_format = date_format
+        if separate_thousands is not None:
+            self.separate_thousands = separate_thousands
 
     @property
     def original_name(self):
@@ -426,6 +436,48 @@ class FinalizeColumnUploadParameters(object):
         """
 
         self._column_number = column_number
+
+    @property
+    def date_format(self):
+        """Gets the date_format of this FinalizeColumnUploadParameters.  # noqa: E501
+
+
+        :return: The date_format of this FinalizeColumnUploadParameters.  # noqa: E501
+        :rtype: DateFormat
+        """
+        return self._date_format
+
+    @date_format.setter
+    def date_format(self, date_format):
+        """Sets the date_format of this FinalizeColumnUploadParameters.
+
+
+        :param date_format: The date_format of this FinalizeColumnUploadParameters.  # noqa: E501
+        :type: DateFormat
+        """
+
+        self._date_format = date_format
+
+    @property
+    def separate_thousands(self):
+        """Gets the separate_thousands of this FinalizeColumnUploadParameters.  # noqa: E501
+
+
+        :return: The separate_thousands of this FinalizeColumnUploadParameters.  # noqa: E501
+        :rtype: bool
+        """
+        return self._separate_thousands
+
+    @separate_thousands.setter
+    def separate_thousands(self, separate_thousands):
+        """Sets the separate_thousands of this FinalizeColumnUploadParameters.
+
+
+        :param separate_thousands: The separate_thousands of this FinalizeColumnUploadParameters.  # noqa: E501
+        :type: bool
+        """
+
+        self._separate_thousands = separate_thousands
 
     def to_dict(self):
         """Returns the model properties as a dict"""

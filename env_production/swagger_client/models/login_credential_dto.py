@@ -31,51 +31,53 @@ class LoginCredentialDTO(object):
         'provider': 'SecurityProvider',
         'provider_name': 'str',
         'username_or_email_address': 'str',
-        'token_claims': 'str',
+        'provider_identifier_claim': 'str',
         'password_or_token': 'str',
         're_captcha_response': 'str',
         'keep_me_signed': 'bool',
-        'device_id': 'str'
+        'device_id': 'str',
+        'embedded': 'bool'
     }
 
     attribute_map = {
         'provider': 'provider',
         'provider_name': 'providerName',
         'username_or_email_address': 'usernameOrEmailAddress',
-        'token_claims': 'tokenClaims',
+        'provider_identifier_claim': 'providerIdentifierClaim',
         'password_or_token': 'passwordOrToken',
         're_captcha_response': 'reCaptchaResponse',
         'keep_me_signed': 'keepMeSigned',
-        'device_id': 'deviceId'
+        'device_id': 'deviceId',
+        'embedded': 'embedded'
     }
 
-    def __init__(self, provider=None, provider_name=None, username_or_email_address=None, token_claims=None, password_or_token=None, re_captcha_response=None, keep_me_signed=None, device_id=None):  # noqa: E501
+    def __init__(self, provider=None, provider_name=None, username_or_email_address=None, provider_identifier_claim=None, password_or_token=None, re_captcha_response=None, keep_me_signed=None, device_id=None, embedded=None):  # noqa: E501
         """LoginCredentialDTO - a model defined in Swagger"""  # noqa: E501
         self._provider = None
         self._provider_name = None
         self._username_or_email_address = None
-        self._token_claims = None
+        self._provider_identifier_claim = None
         self._password_or_token = None
         self._re_captcha_response = None
         self._keep_me_signed = None
         self._device_id = None
+        self._embedded = None
         self.discriminator = None
         if provider is not None:
             self.provider = provider
-        if provider_name is not None:
-            self.provider_name = provider_name
-        if username_or_email_address is not None:
-            self.username_or_email_address = username_or_email_address
-        if token_claims is not None:
-            self.token_claims = token_claims
-        if password_or_token is not None:
-            self.password_or_token = password_or_token
+        self.provider_name = provider_name
+        self.username_or_email_address = username_or_email_address
+        if provider_identifier_claim is not None:
+            self.provider_identifier_claim = provider_identifier_claim
+        self.password_or_token = password_or_token
         if re_captcha_response is not None:
             self.re_captcha_response = re_captcha_response
         if keep_me_signed is not None:
             self.keep_me_signed = keep_me_signed
         if device_id is not None:
             self.device_id = device_id
+        if embedded is not None:
+            self.embedded = embedded
 
     @property
     def provider(self):
@@ -116,6 +118,8 @@ class LoginCredentialDTO(object):
         :param provider_name: The provider_name of this LoginCredentialDTO.  # noqa: E501
         :type: str
         """
+        if provider_name is None:
+            raise ValueError("Invalid value for `provider_name`, must not be `None`")  # noqa: E501
 
         self._provider_name = provider_name
 
@@ -137,29 +141,31 @@ class LoginCredentialDTO(object):
         :param username_or_email_address: The username_or_email_address of this LoginCredentialDTO.  # noqa: E501
         :type: str
         """
+        if username_or_email_address is None:
+            raise ValueError("Invalid value for `username_or_email_address`, must not be `None`")  # noqa: E501
 
         self._username_or_email_address = username_or_email_address
 
     @property
-    def token_claims(self):
-        """Gets the token_claims of this LoginCredentialDTO.  # noqa: E501
+    def provider_identifier_claim(self):
+        """Gets the provider_identifier_claim of this LoginCredentialDTO.  # noqa: E501
 
 
-        :return: The token_claims of this LoginCredentialDTO.  # noqa: E501
+        :return: The provider_identifier_claim of this LoginCredentialDTO.  # noqa: E501
         :rtype: str
         """
-        return self._token_claims
+        return self._provider_identifier_claim
 
-    @token_claims.setter
-    def token_claims(self, token_claims):
-        """Sets the token_claims of this LoginCredentialDTO.
+    @provider_identifier_claim.setter
+    def provider_identifier_claim(self, provider_identifier_claim):
+        """Sets the provider_identifier_claim of this LoginCredentialDTO.
 
 
-        :param token_claims: The token_claims of this LoginCredentialDTO.  # noqa: E501
+        :param provider_identifier_claim: The provider_identifier_claim of this LoginCredentialDTO.  # noqa: E501
         :type: str
         """
 
-        self._token_claims = token_claims
+        self._provider_identifier_claim = provider_identifier_claim
 
     @property
     def password_or_token(self):
@@ -179,6 +185,8 @@ class LoginCredentialDTO(object):
         :param password_or_token: The password_or_token of this LoginCredentialDTO.  # noqa: E501
         :type: str
         """
+        if password_or_token is None:
+            raise ValueError("Invalid value for `password_or_token`, must not be `None`")  # noqa: E501
 
         self._password_or_token = password_or_token
 
@@ -244,6 +252,29 @@ class LoginCredentialDTO(object):
         """
 
         self._device_id = device_id
+
+    @property
+    def embedded(self):
+        """Gets the embedded of this LoginCredentialDTO.  # noqa: E501
+
+        True when the Portal runs in a cross-site iframe and needs partitioned session cookies.  # noqa: E501
+
+        :return: The embedded of this LoginCredentialDTO.  # noqa: E501
+        :rtype: bool
+        """
+        return self._embedded
+
+    @embedded.setter
+    def embedded(self, embedded):
+        """Sets the embedded of this LoginCredentialDTO.
+
+        True when the Portal runs in a cross-site iframe and needs partitioned session cookies.  # noqa: E501
+
+        :param embedded: The embedded of this LoginCredentialDTO.  # noqa: E501
+        :type: bool
+        """
+
+        self._embedded = embedded
 
     def to_dict(self):
         """Returns the model properties as a dict"""

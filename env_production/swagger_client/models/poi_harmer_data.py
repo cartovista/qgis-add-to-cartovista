@@ -30,7 +30,8 @@ class PoiHarmerData(object):
     swagger_types = {
         'feature_id': 'str',
         'name': 'str',
-        'kv': 'int',
+        'bus_name': 'str',
+        'kv': 'float',
         'dfax_percent': 'float',
         'mw_impact': 'float',
         'mw_change': 'float',
@@ -45,6 +46,7 @@ class PoiHarmerData(object):
     attribute_map = {
         'feature_id': 'featureId',
         'name': 'name',
+        'bus_name': 'busName',
         'kv': 'kv',
         'dfax_percent': 'dfaxPercent',
         'mw_impact': 'mwImpact',
@@ -57,10 +59,11 @@ class PoiHarmerData(object):
         'lon': 'lon'
     }
 
-    def __init__(self, feature_id=None, name=None, kv=None, dfax_percent=None, mw_impact=None, mw_change=None, p_max=None, p_gen=None, bus_id=None, constraint_id=None, lat=None, lon=None):  # noqa: E501
+    def __init__(self, feature_id=None, name=None, bus_name=None, kv=None, dfax_percent=None, mw_impact=None, mw_change=None, p_max=None, p_gen=None, bus_id=None, constraint_id=None, lat=None, lon=None):  # noqa: E501
         """PoiHarmerData - a model defined in Swagger"""  # noqa: E501
         self._feature_id = None
         self._name = None
+        self._bus_name = None
         self._kv = None
         self._dfax_percent = None
         self._mw_impact = None
@@ -76,6 +79,8 @@ class PoiHarmerData(object):
             self.feature_id = feature_id
         if name is not None:
             self.name = name
+        if bus_name is not None:
+            self.bus_name = bus_name
         if kv is not None:
             self.kv = kv
         if dfax_percent is not None:
@@ -140,12 +145,33 @@ class PoiHarmerData(object):
         self._name = name
 
     @property
+    def bus_name(self):
+        """Gets the bus_name of this PoiHarmerData.  # noqa: E501
+
+
+        :return: The bus_name of this PoiHarmerData.  # noqa: E501
+        :rtype: str
+        """
+        return self._bus_name
+
+    @bus_name.setter
+    def bus_name(self, bus_name):
+        """Sets the bus_name of this PoiHarmerData.
+
+
+        :param bus_name: The bus_name of this PoiHarmerData.  # noqa: E501
+        :type: str
+        """
+
+        self._bus_name = bus_name
+
+    @property
     def kv(self):
         """Gets the kv of this PoiHarmerData.  # noqa: E501
 
 
         :return: The kv of this PoiHarmerData.  # noqa: E501
-        :rtype: int
+        :rtype: float
         """
         return self._kv
 
@@ -155,7 +181,7 @@ class PoiHarmerData(object):
 
 
         :param kv: The kv of this PoiHarmerData.  # noqa: E501
-        :type: int
+        :type: float
         """
 
         self._kv = kv

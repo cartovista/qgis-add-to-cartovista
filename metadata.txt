@@ -7,7 +7,7 @@ name=Add to CartoVista
 qgisMinimumVersion=3.36.3
 qgisMaximumVersion=4.99
 description=Upload QGIS maps and layers to CartoVista.
-version=1.2
+version=1.2.1
 author=CartoVista
 email=info@cartovista.com
 

@@ -28,44 +28,147 @@ class MapLibreLayerSettings(object):
                             and the value is json key in definition.
     """
     swagger_types = {
+        'id': 'str',
+        'identifier': 'str',
+        'table_id': 'str',
         'type': 'GeometryTypeEnum',
+        'record_count': 'int',
+        'is_tiled': 'bool',
+        'can_use_clusters': 'bool',
+        'unique_column_id': 'str',
+        'fid_column_id': 'str',
         'extent': 'ExtentDTO',
         'style': 'LayerSettings',
         'src': 'str',
-        'feature_id_attribute': 'str',
-        'is_tiled': 'bool'
+        'columns': 'list[DataColumn]',
+        'joined_tables': 'list[MapLibreJoinedTableSettings]'
     }
 
     attribute_map = {
+        'id': 'id',
+        'identifier': 'identifier',
+        'table_id': 'tableId',
         'type': 'type',
+        'record_count': 'recordCount',
+        'is_tiled': 'isTiled',
+        'can_use_clusters': 'canUseClusters',
+        'unique_column_id': 'uniqueColumnId',
+        'fid_column_id': 'fidColumnId',
         'extent': 'extent',
         'style': 'style',
         'src': 'src',
-        'feature_id_attribute': 'featureIdAttribute',
-        'is_tiled': 'isTiled'
+        'columns': 'columns',
+        'joined_tables': 'joinedTables'
     }
 
-    def __init__(self, type=None, extent=None, style=None, src=None, feature_id_attribute=None, is_tiled=None):  # noqa: E501
+    def __init__(self, id=None, identifier=None, table_id=None, type=None, record_count=None, is_tiled=None, can_use_clusters=None, unique_column_id=None, fid_column_id=None, extent=None, style=None, src=None, columns=None, joined_tables=None):  # noqa: E501
         """MapLibreLayerSettings - a model defined in Swagger"""  # noqa: E501
+        self._id = None
+        self._identifier = None
+        self._table_id = None
         self._type = None
+        self._record_count = None
+        self._is_tiled = None
+        self._can_use_clusters = None
+        self._unique_column_id = None
+        self._fid_column_id = None
         self._extent = None
         self._style = None
         self._src = None
-        self._feature_id_attribute = None
-        self._is_tiled = None
+        self._columns = None
+        self._joined_tables = None
         self.discriminator = None
+        if id is not None:
+            self.id = id
+        if identifier is not None:
+            self.identifier = identifier
+        if table_id is not None:
+            self.table_id = table_id
         if type is not None:
             self.type = type
+        if record_count is not None:
+            self.record_count = record_count
+        if is_tiled is not None:
+            self.is_tiled = is_tiled
+        if can_use_clusters is not None:
+            self.can_use_clusters = can_use_clusters
+        if unique_column_id is not None:
+            self.unique_column_id = unique_column_id
+        if fid_column_id is not None:
+            self.fid_column_id = fid_column_id
         if extent is not None:
             self.extent = extent
         if style is not None:
             self.style = style
         if src is not None:
             self.src = src
-        if feature_id_attribute is not None:
-            self.feature_id_attribute = feature_id_attribute
-        if is_tiled is not None:
-            self.is_tiled = is_tiled
+        if columns is not None:
+            self.columns = columns
+        if joined_tables is not None:
+            self.joined_tables = joined_tables
+
+    @property
+    def id(self):
+        """Gets the id of this MapLibreLayerSettings.  # noqa: E501
+
+
+        :return: The id of this MapLibreLayerSettings.  # noqa: E501
+        :rtype: str
+        """
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        """Sets the id of this MapLibreLayerSettings.
+
+
+        :param id: The id of this MapLibreLayerSettings.  # noqa: E501
+        :type: str
+        """
+
+        self._id = id
+
+    @property
+    def identifier(self):
+        """Gets the identifier of this MapLibreLayerSettings.  # noqa: E501
+
+
+        :return: The identifier of this MapLibreLayerSettings.  # noqa: E501
+        :rtype: str
+        """
+        return self._identifier
+
+    @identifier.setter
+    def identifier(self, identifier):
+        """Sets the identifier of this MapLibreLayerSettings.
+
+
+        :param identifier: The identifier of this MapLibreLayerSettings.  # noqa: E501
+        :type: str
+        """
+
+        self._identifier = identifier
+
+    @property
+    def table_id(self):
+        """Gets the table_id of this MapLibreLayerSettings.  # noqa: E501
+
+
+        :return: The table_id of this MapLibreLayerSettings.  # noqa: E501
+        :rtype: str
+        """
+        return self._table_id
+
+    @table_id.setter
+    def table_id(self, table_id):
+        """Sets the table_id of this MapLibreLayerSettings.
+
+
+        :param table_id: The table_id of this MapLibreLayerSettings.  # noqa: E501
+        :type: str
+        """
+
+        self._table_id = table_id
 
     @property
     def type(self):
@@ -87,6 +190,111 @@ class MapLibreLayerSettings(object):
         """
 
         self._type = type
+
+    @property
+    def record_count(self):
+        """Gets the record_count of this MapLibreLayerSettings.  # noqa: E501
+
+
+        :return: The record_count of this MapLibreLayerSettings.  # noqa: E501
+        :rtype: int
+        """
+        return self._record_count
+
+    @record_count.setter
+    def record_count(self, record_count):
+        """Sets the record_count of this MapLibreLayerSettings.
+
+
+        :param record_count: The record_count of this MapLibreLayerSettings.  # noqa: E501
+        :type: int
+        """
+
+        self._record_count = record_count
+
+    @property
+    def is_tiled(self):
+        """Gets the is_tiled of this MapLibreLayerSettings.  # noqa: E501
+
+
+        :return: The is_tiled of this MapLibreLayerSettings.  # noqa: E501
+        :rtype: bool
+        """
+        return self._is_tiled
+
+    @is_tiled.setter
+    def is_tiled(self, is_tiled):
+        """Sets the is_tiled of this MapLibreLayerSettings.
+
+
+        :param is_tiled: The is_tiled of this MapLibreLayerSettings.  # noqa: E501
+        :type: bool
+        """
+
+        self._is_tiled = is_tiled
+
+    @property
+    def can_use_clusters(self):
+        """Gets the can_use_clusters of this MapLibreLayerSettings.  # noqa: E501
+
+
+        :return: The can_use_clusters of this MapLibreLayerSettings.  # noqa: E501
+        :rtype: bool
+        """
+        return self._can_use_clusters
+
+    @can_use_clusters.setter
+    def can_use_clusters(self, can_use_clusters):
+        """Sets the can_use_clusters of this MapLibreLayerSettings.
+
+
+        :param can_use_clusters: The can_use_clusters of this MapLibreLayerSettings.  # noqa: E501
+        :type: bool
+        """
+
+        self._can_use_clusters = can_use_clusters
+
+    @property
+    def unique_column_id(self):
+        """Gets the unique_column_id of this MapLibreLayerSettings.  # noqa: E501
+
+
+        :return: The unique_column_id of this MapLibreLayerSettings.  # noqa: E501
+        :rtype: str
+        """
+        return self._unique_column_id
+
+    @unique_column_id.setter
+    def unique_column_id(self, unique_column_id):
+        """Sets the unique_column_id of this MapLibreLayerSettings.
+
+
+        :param unique_column_id: The unique_column_id of this MapLibreLayerSettings.  # noqa: E501
+        :type: str
+        """
+
+        self._unique_column_id = unique_column_id
+
+    @property
+    def fid_column_id(self):
+        """Gets the fid_column_id of this MapLibreLayerSettings.  # noqa: E501
+
+
+        :return: The fid_column_id of this MapLibreLayerSettings.  # noqa: E501
+        :rtype: str
+        """
+        return self._fid_column_id
+
+    @fid_column_id.setter
+    def fid_column_id(self, fid_column_id):
+        """Sets the fid_column_id of this MapLibreLayerSettings.
+
+
+        :param fid_column_id: The fid_column_id of this MapLibreLayerSettings.  # noqa: E501
+        :type: str
+        """
+
+        self._fid_column_id = fid_column_id
 
     @property
     def extent(self):
@@ -152,46 +360,46 @@ class MapLibreLayerSettings(object):
         self._src = src
 
     @property
-    def feature_id_attribute(self):
-        """Gets the feature_id_attribute of this MapLibreLayerSettings.  # noqa: E501
+    def columns(self):
+        """Gets the columns of this MapLibreLayerSettings.  # noqa: E501
 
 
-        :return: The feature_id_attribute of this MapLibreLayerSettings.  # noqa: E501
-        :rtype: str
+        :return: The columns of this MapLibreLayerSettings.  # noqa: E501
+        :rtype: list[DataColumn]
         """
-        return self._feature_id_attribute
+        return self._columns
 
-    @feature_id_attribute.setter
-    def feature_id_attribute(self, feature_id_attribute):
-        """Sets the feature_id_attribute of this MapLibreLayerSettings.
+    @columns.setter
+    def columns(self, columns):
+        """Sets the columns of this MapLibreLayerSettings.
 
 
-        :param feature_id_attribute: The feature_id_attribute of this MapLibreLayerSettings.  # noqa: E501
-        :type: str
+        :param columns: The columns of this MapLibreLayerSettings.  # noqa: E501
+        :type: list[DataColumn]
         """
 
-        self._feature_id_attribute = feature_id_attribute
+        self._columns = columns
 
     @property
-    def is_tiled(self):
-        """Gets the is_tiled of this MapLibreLayerSettings.  # noqa: E501
+    def joined_tables(self):
+        """Gets the joined_tables of this MapLibreLayerSettings.  # noqa: E501
 
 
-        :return: The is_tiled of this MapLibreLayerSettings.  # noqa: E501
-        :rtype: bool
+        :return: The joined_tables of this MapLibreLayerSettings.  # noqa: E501
+        :rtype: list[MapLibreJoinedTableSettings]
         """
-        return self._is_tiled
+        return self._joined_tables
 
-    @is_tiled.setter
-    def is_tiled(self, is_tiled):
-        """Sets the is_tiled of this MapLibreLayerSettings.
+    @joined_tables.setter
+    def joined_tables(self, joined_tables):
+        """Sets the joined_tables of this MapLibreLayerSettings.
 
 
-        :param is_tiled: The is_tiled of this MapLibreLayerSettings.  # noqa: E501
-        :type: bool
+        :param joined_tables: The joined_tables of this MapLibreLayerSettings.  # noqa: E501
+        :type: list[MapLibreJoinedTableSettings]
         """
 
-        self._is_tiled = is_tiled
+        self._joined_tables = joined_tables
 
     def to_dict(self):
         """Returns the model properties as a dict"""

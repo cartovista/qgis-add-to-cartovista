@@ -31,6 +31,7 @@ class DataColumn(object):
         'system_identifier': 'str',
         'unique_identifier': 'str',
         'data_table_identifier': 'str',
+        'data_table_name': 'str',
         'carto_vista_data_type': 'CartoVistaPortalDataType',
         'name': 'str',
         'original_name': 'str',
@@ -60,6 +61,7 @@ class DataColumn(object):
         'system_identifier': 'systemIdentifier',
         'unique_identifier': 'uniqueIdentifier',
         'data_table_identifier': 'dataTableIdentifier',
+        'data_table_name': 'dataTableName',
         'carto_vista_data_type': 'cartoVistaDataType',
         'name': 'name',
         'original_name': 'originalName',
@@ -85,11 +87,12 @@ class DataColumn(object):
         'separate_thousands': 'separateThousands'
     }
 
-    def __init__(self, system_identifier=None, unique_identifier=None, data_table_identifier=None, carto_vista_data_type=None, name=None, original_name=None, description=None, metadata=None, units=None, unit_placement=None, aggregation_type=None, mappable=None, precision=None, round_to_precision=None, time_stamp=None, time_stamp_accuracy=None, not_available_values=None, value_to_convert=None, only_has_unique_values=None, is_used_in_data_table_join=None, is_used_in_poi_analysis=None, is_used_in_cvs=None, internal_system_column=None, editor_settings=None, date_format=None, separate_thousands=None):  # noqa: E501
+    def __init__(self, system_identifier=None, unique_identifier=None, data_table_identifier=None, data_table_name=None, carto_vista_data_type=None, name=None, original_name=None, description=None, metadata=None, units=None, unit_placement=None, aggregation_type=None, mappable=None, precision=None, round_to_precision=None, time_stamp=None, time_stamp_accuracy=None, not_available_values=None, value_to_convert=None, only_has_unique_values=None, is_used_in_data_table_join=None, is_used_in_poi_analysis=None, is_used_in_cvs=None, internal_system_column=None, editor_settings=None, date_format=None, separate_thousands=None):  # noqa: E501
         """DataColumn - a model defined in Swagger"""  # noqa: E501
         self._system_identifier = None
         self._unique_identifier = None
         self._data_table_identifier = None
+        self._data_table_name = None
         self._carto_vista_data_type = None
         self._name = None
         self._original_name = None
@@ -120,6 +123,8 @@ class DataColumn(object):
             self.unique_identifier = unique_identifier
         if data_table_identifier is not None:
             self.data_table_identifier = data_table_identifier
+        if data_table_name is not None:
+            self.data_table_name = data_table_name
         if carto_vista_data_type is not None:
             self.carto_vista_data_type = carto_vista_data_type
         if name is not None:
@@ -229,6 +234,27 @@ class DataColumn(object):
         """
 
         self._data_table_identifier = data_table_identifier
+
+    @property
+    def data_table_name(self):
+        """Gets the data_table_name of this DataColumn.  # noqa: E501
+
+
+        :return: The data_table_name of this DataColumn.  # noqa: E501
+        :rtype: str
+        """
+        return self._data_table_name
+
+    @data_table_name.setter
+    def data_table_name(self, data_table_name):
+        """Sets the data_table_name of this DataColumn.
+
+
+        :param data_table_name: The data_table_name of this DataColumn.  # noqa: E501
+        :type: str
+        """
+
+        self._data_table_name = data_table_name
 
     @property
     def carto_vista_data_type(self):
