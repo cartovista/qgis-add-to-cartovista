@@ -12,6 +12,7 @@ $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $SourceDir = Resolve-Path (Join-Path $ScriptDir "..")
 
 $ItemsToCopy = @(
+    ".bandit",
     "metadata.txt",
     "assets",
     "authorization",

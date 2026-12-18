@@ -1,0 +1,6 @@
+[bandit]
+# Ignore B105 (hardcoded_password_string) false positives on token key names
+skips = B105
+
+# Do not scan auto-generated Swagger API client
+exclude = swagger_client
